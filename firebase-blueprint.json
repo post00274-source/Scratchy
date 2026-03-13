@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Extended user profile information including Discord-style customization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "avatar": { "type": "string" },
+        "banner": { "type": "string" },
+        "bio": { "type": "string" },
+        "status": { "type": "string" },
+        "selectedFrameId": { "type": "string" },
+        "selectedBadgeIds": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "badges": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "joinedDate": { "type": "string", "format": "date-time" },
+        "publishedGames": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Definition of a task or milestone that rewards users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "targetValue": { "type": "number" },
+        "rewardType": { "type": "string", "enum": ["badge", "frame"] },
+        "rewardId": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] }
+      },
+      "required": ["id", "title", "targetValue", "rewardType", "rewardId"]
+    },
+    "UserAchievement": {
+      "title": "User Achievement Progress",
+      "description": "Tracks a user's progress towards an achievement",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "achievementId": { "type": "string" },
+        "currentValue": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "achievementId", "currentValue", "completed"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Game details with multiple images support",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorAvatar": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "images": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "rating": { "type": "number" },
+        "likes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "creatorId"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comments on games",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/games/{gameId}": {
+      "schema": "Game",
+      "description": "Game documents"
+    },
+    "/games/{gameId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments subcollection for each game"
+    },
+    "/achievements/{achievementId}": {
+      "schema": "Achievement",
+      "description": "Global achievement definitions"
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": "UserAchievement",
+      "description": "User-specific achievement progress"
+    }
+  }
+}
